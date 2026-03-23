@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Swarovski Cristais - Relógios de Luxo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fc;
+            color: #1a1e2b;
+            line-height: 1.5;
+        }
+
+        /* Header e Navegação */
+        .top-bar {
+            background: #0a0c15;
+            color: #e8e9f0;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #2a2e3f;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-info i {
+            margin-right: 6px;
+            color: #c0a86a;
+        }
+
+        .main-nav {
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e2a3a, #2c3e50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #c0a86a;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e2a3a;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #c0a86a;
+        }
+
+        .icons-header {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0f2f8 0%, #e6e9f0 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e0e4ec;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #1f2a3e;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: #4a5568;
+        }
+
+        /* Grid de Produtos */
+        .products-section {
+            max-width: 1280px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #c0a86a;
+            padding-left: 1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            background: #f4f6fa;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 4rem;
+            color: #c0a86a;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2a3e;
+            margin: 0.75rem 0;
+        }
+
+        .installment {
+            font-size: 0.8rem;
+            color: #5a687c;
+        }
+
+        .btn-buy {
+            background: #1e2a3a;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-buy:hover {
+            background: #c0a86a;
+            color: #1e2a3a;
+        }
+
+        /* Seção Institucional */
+        .company-info {
+            background: #ffffff;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-top: 1px solid #e9edf2;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .info-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: #f9fafc;
+            padding: 1.5rem;
+            border-radius: 24px;
+            border-left: 4px solid #c0a86a;
+        }
+
+        .info-card i {
+            font-size: 1.8rem;
+            color: #c0a86a;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card p {
+            color: #2d3a4b;
+            word-break: break-word;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f121c;
+            color: #cbd5e1;
+            padding: 2.5rem 2rem 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #1e2538;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top bar com dados legais resumidos -->
+<div class="top-bar">
+    <div class="container" style="max-width:1280px; margin:0 auto; padding:0 20px;">
+        <div class="top-info">
+            <i class="fas fa-building"></i> Swarovski Cristais LTDA | 
+            <i class="fas fa-id-card"></i> CNPJ: 00.727.262/0025-20
+        </div>
+        <div class="top-info">
+            <i class="fas fa-map-marker-alt"></i> Embu das Artes - SP
+        </div>
+    </div>
+</div>
+
+<!-- Menu Principal -->
+<div class="main-nav">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>Swarovski</h1>
+            <p>Cristais & Relógios</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Início</a></li>
+            <li><a href="#">Relógios</a></li>
+            <li><a href="#">Coleções</a></li>
+            <li><a href="#">Cristais</a></li>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Contato</a></li>
+        </ul>
+        <div class="icons-header">
+            <i class="far fa-heart"></i>
+            <i class="fas fa-shopping-bag"></i>
+            <i class="far fa-user"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+    <h2>Elegância que marca o tempo</h2>
+    <p>Relógios com cristais Swarovski® — precisão suíça e brilho extraordinário. Descubra coleções exclusivas.</p>
+</section>
+
+<!-- Produtos em destaque -->
+<section class="products-section">
+    <h2 class="section-title">Lançamentos & Clássicos</h2>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img">
+                <i class="fas fa-clock"></i> <i class="fas fa-gem"></i>
+            </div>
+            <div class="product-info">
+                <h3>Octea Nova</h3>
+                <p>Mostrador em madrepérola, cristais Swarovski na luneta.</p>
+                <div class="price">R$ 3.890 <span style="font-size:0.9rem;">à vista</span></div>
+                <div class="installment">ou 10x R$ 389,00 sem juros</div>
+                <button class="btn-buy">Comprar</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img">
+                <i class="fas fa-stopwatch"></i> <i class="fas fa-star"></i>
+            </div>
+            <div class="product-info">
+                <h3>Crystalline Hours</h3>
+                <p>Pulseira em aço inoxidável, detalhes cravejados.</p>
+                <div class="price">R$ 4.250</div>
+                <div class="installment">12x R$ 354,16</div>
+                <button class="btn-buy">Comprar</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img">
+                <i class="fas fa-hourglass-half"></i> <i class="fas fa-crown"></i>
+            </div>
+            <div class="product-info">
+                <h3>Constella</h3>
+                <p>Edição limitada com cristais azuis e movimento automático.</p>
+                <div class="price">R$ 5.990</div>
+                <div class="installment">10x R$ 599,00</div>
+                <button class="btn-buy">Comprar</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img">
+                <i class="fas fa-sun"></i> <i class="fas fa-gem"></i>
+            </div>
+            <div class="product-info">
+                <h3>Dual Time Elegance</h3>
+                <p>Dois fusos, mostrador holográfico e cristais lapidados.</p>
+                <div class="price">R$ 6.290</div>
+                <div class="installment">12x R$ 524,16</div>
+                <button class="btn-buy">Comprar</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seção institucional completa com todos os dados obrigatórios -->
+<section class="company-info">
+    <div class="info-container">
+        <div class="info-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Dados da Empresa</h4>
+            <p><strong>Razão Social:</strong> Swarovski Cristais LTDA</p>
+            <p><strong>CNPJ:</strong> 00.727.262/0025-20 <br> <span style="font-size:0.75rem;">(Matriz: 00.727.262/0025-20)</span></p>
+            <p><strong>Data Abertura:</strong> 11/06/2014</p>
+            <p><strong>Tempo de Atuação:</strong> 11 anos, 9 meses e 12 dias</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-map-pin"></i>
+            <h4>Endereço Completo</h4>
+            <p>Avenida Helio Ossamu Daikuara, 1445</p>
+            <p>Complemento: Galpao7 Nivel 4 Rua B1 Coluna 6 Cond Ed. Dist.cent.rodoa.</p>
+            <p>Bairro: Jardim Vista Alegre</p>
+            <p>CEP: 06807-000 - Embu das Artes / SP</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-file-invoice"></i>
+            <h4>Inscrições Estaduais (SP)</h4>
+            <p>IE1: 298.438.562.117</p>
+            <p>IE2: 373.269.810.119</p>
+            <p><i class="fas fa-check-circle" style="font-size:0.8rem;"></i> Contribuinte do Estado de São Paulo</p>
+            <p style="margin-top:8px;"><i class="fas fa-globe"></i> Cadastro Nacional ativo desde 2014</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Certificação Swarovski</h4>
+            <p>Distribuidor oficial de relógios e cristais. Garantia internacional de 2 anos e assistência técnica credenciada.</p>
+            <p><i class="fas fa-truck"></i> Entregas para todo Brasil via DHL e Correios.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Rodapé com informações completas e dados fiscais -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>Swarovski Cristais LTDA</h4>
+            <p>CNPJ: 00.727.262/0025-20</p>
+            <p>IE: 298.438.562.117 / 373.269.810.119</p>
+            <p>Inaugurada: 11 de Junho de 2014</p>
+        </div>
+        <div class="footer-col">
+            <h4>Atendimento</h4>
+            <p><i class="fas fa-phone-alt"></i> (11) 4700-2300</p>
+            <p><i class="fas fa-envelope"></i> contato@swarovskirelogios.com.br</p>
+            <p><i class="fas fa-clock"></i> Seg a Sex: 9h-18h</p>
+        </div>
+        <div class="footer-col">
+            <h4>Endereço Fiscal</h4>
+            <p>Av. Helio Ossamu Daikuara, 1445 - Galpao7 Nivel 4</p>
+            <p>Jardim Vista Alegre - Embu das Artes/SP</p>
+            <p>CEP: 06807-000</p>
+        </div>
+        <div class="footer-col">
+            <h4>Institucional</h4>
+            <p>Trocas e Devoluções</p>
+            <p>Política de Privacidade</p>
+            <p>Selo de Autenticidade</p>
+            <p>Seguro e Garantia</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Swarovski Cristais LTDA - Todos os direitos reservados. 
+        <br>Matriz: Avenida Helio Ossamu Daikuara, 1445, Galpao7 Nivel 4 Rua B1 Coluna 6, Jardim Vista Alegre, Embu das Artes - SP, CEP 06807-000.</p>
+        <p style="margin-top: 8px; font-size: 0.7rem;">Informações fiscais conforme legislação brasileira. Inscrição Estadual SP: 298.438.562.117 | 373.269.810.119</p>
+    </div>
+</footer>
+
+</body>
+</html>
